@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The fixed entry point for the IVUS reader study workspace.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>IVUS Reader Portal</title>
+  <link rel="stylesheet" href="entry.css">
+  <script src="entry.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="IVUS Reader Portal home">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M26 8C14 5 7 15 10 25c3 9 16 9 20 1 4-8 0-14-4-18Z"/></svg>
+      <span>IVUS <strong>Reader Portal</strong></span>
+    </a>
+    <span class="header-note">Corelab &amp; Clinical</span>
+  </header>
+
+  <main>
+    <section class="workspace-card" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">READER WORKSPACE</p>
+        <h1 id="page-title">Continue your study.</h1>
+        <p class="lead">Open your assigned cases, continue annotations and review saved results.</p>
+      </div>
+
+      <div class="connection-panel">
+        <p class="connection-state" id="connectionState" role="status" aria-live="polite">Loading workspace link…</p>
+        <p class="connection-detail" id="connectionDetail">Checking the latest published address.</p>
+        <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1">
+          <span>Open secure workspace</span><span aria-hidden="true">→</span>
+        </a>
+        <p class="sign-in-note">Sign in there with your assigned username and password.</p>
+        <div class="connection-footer">
+          <span id="updatedAt"></span>
+          <button type="button" id="refreshLink">Refresh link</button>
+        </div>
+      </div>
+
+      <div class="bookmark-note">
+        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
+        <div><h2>Bookmark this page</h2><p>This address stays the same when the workspace connection changes.</p></div>
+      </div>
+    </section>
+
+    <aside class="help" aria-labelledby="help-title">
+      <h2 id="help-title">If the workspace does not open</h2>
+      <p>Refresh the link here and try again. The host computer and its case drive need to be online. If it remains unavailable, contact your study coordinator.</p>
+    </aside>
+    <noscript><p class="no-script">Please enable JavaScript to load the current workspace link. If you cannot, contact your study coordinator for the current address.</p></noscript>
+  </main>
+  <footer>IVUS reader study</footer>
+</body>
+</html>
