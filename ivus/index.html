@@ -7,8 +7,9 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <title>IVUS Reader Portal</title>
-  <link rel="stylesheet" href="entry.css?v=compact-1">
-  <script src="entry.js?v=compact-1" defer></script>
+  <link rel="stylesheet" href="entry.css?v=motion-1">
+  <script src="entry.js?v=motion-1" defer></script>
+  <script src="reconstruction.js?v=motion-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,6 +21,7 @@
   </header>
   <main>
     <section class="workspace-card" aria-labelledby="page-title">
+      <div class="login-panel">
       <h1 id="page-title">Start your review</h1>
       <div class="connection-panel">
         <div class="connection-row">
@@ -32,6 +34,17 @@
         <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1">
           <span>Sign in</span><span aria-hidden="true">→</span>
         </a>
+      </div>
+      </div>
+      <div class="visual-panel">
+        <div class="visual-top"><span>3D reconstruction</span>
+          <button type="button" id="motionToggle" aria-label="Pause animation" title="Pause animation" aria-pressed="false">
+            <svg class="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>
+            <svg class="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
+          </button>
+        </div>
+        <canvas id="ivusReconstruction" role="img" aria-label="Animated schematic of IVUS lumen and EEM reconstruction with a moving cross-sectional slice.">IVUS 3D reconstruction preview</canvas>
+        <div class="visual-bottom"><div class="legend"><span><i class="lumen-dot"></i>Lumen</span><span><i class="eem-dot"></i>EEM</span></div><span class="schematic">Schematic preview</span></div>
       </div>
     </section>
     <noscript><p class="no-script">Enable JavaScript to sign in.</p></noscript>
