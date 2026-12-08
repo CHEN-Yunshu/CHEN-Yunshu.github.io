@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The fixed entry point for the IVUS reader study workspace.">
+  <meta name="description" content="IVUS reader study sign-in.">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
   <title>IVUS Reader Portal</title>
-  <link rel="stylesheet" href="entry.css">
-  <script src="entry.js" defer></script>
+  <link rel="stylesheet" href="entry.css?v=compact-1">
+  <script src="entry.js?v=compact-1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -18,40 +18,23 @@
     </a>
     <span class="header-note">Corelab &amp; Clinical</span>
   </header>
-
   <main>
     <section class="workspace-card" aria-labelledby="page-title">
-      <div class="intro">
-        <p class="eyebrow">READER WORKSPACE</p>
-        <h1 id="page-title">Continue your study.</h1>
-        <p class="lead">Open your assigned cases, continue annotations and review saved results.</p>
-      </div>
-
+      <h1 id="page-title">Start your review</h1>
       <div class="connection-panel">
-        <p class="connection-state" id="connectionState" role="status" aria-live="polite">Loading workspace link…</p>
-        <p class="connection-detail" id="connectionDetail">Checking the latest published address.</p>
-        <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1">
-          <span>Open secure workspace</span><span aria-hidden="true">→</span>
-        </a>
-        <p class="sign-in-note">Sign in there with your assigned username and password.</p>
-        <div class="connection-footer">
-          <span id="updatedAt"></span>
-          <button type="button" id="refreshLink">Refresh link</button>
+        <div class="connection-row">
+          <p class="connection-state" id="connectionState" role="status" aria-live="polite">Loading…</p>
+          <button type="button" id="refreshLink" aria-label="Refresh link" title="Refresh link">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 6.1A8 8 0 0 1 19.8 11M4.2 13a8 8 0 0 0 13.7 4.9"/></svg>
+          </button>
         </div>
-      </div>
-
-      <div class="bookmark-note">
-        <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>
-        <div><h2>Bookmark this page</h2><p>This address stays the same when the workspace connection changes.</p></div>
+        <p class="connection-detail" id="connectionDetail" hidden></p>
+        <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1">
+          <span>Sign in</span><span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
-
-    <aside class="help" aria-labelledby="help-title">
-      <h2 id="help-title">If the workspace does not open</h2>
-      <p>Refresh the link here and try again. The host computer and its case drive need to be online. If it remains unavailable, contact your study coordinator.</p>
-    </aside>
-    <noscript><p class="no-script">Please enable JavaScript to load the current workspace link. If you cannot, contact your study coordinator for the current address.</p></noscript>
+    <noscript><p class="no-script">Enable JavaScript to sign in.</p></noscript>
   </main>
-  <footer>IVUS reader study</footer>
 </body>
 </html>

@@ -23,26 +23,25 @@
   }
   function viewModel(raw){
     const endpoint=validateEndpoint(raw);
-    if(endpoint.status==='online')return {state:'online',title:'Workspace link available',detail:'Continue to the study platform to sign in.',href:endpoint.url+'/login',updated_at:endpoint.updated_at};
-    return {state:'offline',title:'Workspace offline',detail:'The host connection is not available. Please try again later.',href:null,updated_at:endpoint.updated_at};
+    if(endpoint.status==='online')return {state:'online',title:'Link ready',detail:'',href:endpoint.url+'/login',updated_at:endpoint.updated_at};
+    return {state:'offline',title:'Offline',detail:'Please try again later.',href:null,updated_at:endpoint.updated_at};
   }
   function start(document,environment){
     if(!document)return;
-    const link=document.getElementById('openWorkspace'),status=document.getElementById('connectionState'),detail=document.getElementById('connectionDetail'),updated=document.getElementById('updatedAt'),refresh=document.getElementById('refreshLink');
-    if(!link||!status||!detail||!updated||!refresh)return;
+    const link=document.getElementById('openWorkspace'),status=document.getElementById('connectionState'),detail=document.getElementById('connectionDetail'),refresh=document.getElementById('refreshLink');
+    if(!link||!status||!detail||!refresh)return;
     const panel=status.closest('.connection-panel');let sequence=0,controller=null;
     function render(model){
       if(panel)panel.dataset.state=model.state;
-      status.textContent=model.title;detail.textContent=model.detail;
+      status.textContent=model.title;detail.textContent=model.detail;detail.hidden=!model.detail;
       link.removeAttribute('href');link.setAttribute('aria-disabled','true');link.setAttribute('tabindex','-1');
       if(model.href){link.href=model.href;link.removeAttribute('aria-disabled');link.removeAttribute('tabindex');}
-      updated.textContent=model.updated_at?'Connection address updated '+new Date(model.updated_at).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}):'';
     }
     link.addEventListener('click',event=>{if(!link.hasAttribute('href'))event.preventDefault();});
     async function load(){
       const current=++sequence;if(controller)controller.abort();const activeController=new environment.AbortController();controller=activeController;
       refresh.disabled=true;
-      render({state:'loading',title:'Loading workspace link…',detail:'Checking the latest published address.',href:null,updated_at:null});
+      render({state:'loading',title:'Loading…',detail:'',href:null,updated_at:null});
       const abort=environment.setTimeout(()=>activeController.abort(),8000);
       try{
         const endpointUrl=new environment.URL('endpoint.json',document.baseURI);endpointUrl.searchParams.set('v',String(Date.now()));
@@ -51,7 +50,7 @@
         const raw=await response.json();const model=viewModel(raw);
         if(current===sequence)render(model);
       }catch(error){
-        if(current===sequence)render({state:'error',title:'Connection link unavailable',detail:'Please refresh the link. If this continues, contact your study coordinator.',href:null,updated_at:null});
+        if(current===sequence)render({state:'error',title:'Link unavailable',detail:'Refresh to try again.',href:null,updated_at:null});
       }finally{
         environment.clearTimeout(abort);if(current===sequence)refresh.disabled=false;
       }
