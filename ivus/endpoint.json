@@ -1,6 +1,6 @@
 {
   "schema": "ivus-public-entry-v1",
-  "status": "online",
-  "url": "https://minerals-wheat-magnet-pubmed.trycloudflare.com",
-  "updated_at": "2026-12-09T01:01:57Z"
+  "status": "offline",
+  "url": null,
+  "updated_at": "2026-12-09T14:20:33Z"
 }
