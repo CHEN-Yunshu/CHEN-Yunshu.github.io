@@ -3,49 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="IVUS reader study sign-in.">
+  <meta name="description" content="IVUS reader study workspace.">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <title>IVUS Reader Portal</title>
-  <link rel="stylesheet" href="entry.css?v=motion-1">
-  <script src="entry.js?v=motion-1" defer></script>
-  <script src="reconstruction.js?v=motion-1" defer></script>
+  <meta name="theme-color" content="#000000">
+  <title>IVUS — Reader Portal</title>
+  <link rel="preload" href="fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="entry.css?v=mesh-real-3">
+  <script src="entry.js?v=mesh-real-3" defer></script>
+  <script src="reconstruction.js?v=mesh-real-3" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="IVUS Reader Portal home">
-      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M26 8C14 5 7 15 10 25c3 9 16 9 20 1 4-8 0-14-4-18Z"/></svg>
-      <span>IVUS <strong>Reader Portal</strong></span>
+      <svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path d="M26 8C14 5 7 15 10 25c3 9 16 9 20 1 4-8 0-14-4-18Z"/></svg>
+      <span>IVUS<span class="brand-divider">/</span><span class="brand-sub">Reader Portal</span></span>
     </a>
-    <span class="header-note">Corelab &amp; Clinical</span>
+    <span class="header-note">CORELAB + CLINICAL</span>
   </header>
   <main>
-    <section class="workspace-card" aria-labelledby="page-title">
-      <div class="login-panel">
-      <h1 id="page-title">Start your review</h1>
-      <div class="connection-panel">
-        <div class="connection-row">
-          <p class="connection-state" id="connectionState" role="status" aria-live="polite">Loading…</p>
-          <button type="button" id="refreshLink" aria-label="Refresh link" title="Refresh link">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 6.1A8 8 0 0 1 19.8 11M4.2 13a8 8 0 0 0 13.7 4.9"/></svg>
-          </button>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="mesh" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A NEW PERSPECTIVE</p>
+        <h1 id="page-title">Beyond<br>the slice<span class="period">.</span></h1>
+        <p class="intro">Your expertise. A clearer view.</p>
+        <div class="connection-panel">
+          <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1"><span>Enter workspace</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+          <div class="connection-row">
+            <p class="connection-state" id="connectionState" role="status" aria-live="polite">Loading…</p>
+            <button type="button" id="refreshLink" aria-label="Refresh link" title="Refresh link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 6.1A8 8 0 0 1 19.8 11M4.2 13a8 8 0 0 0 13.7 4.9"/></svg></button>
+          </div>
+          <p class="connection-detail" id="connectionDetail" hidden></p>
         </div>
-        <p class="connection-detail" id="connectionDetail" hidden></p>
-        <a class="primary-button" id="openWorkspace" aria-disabled="true" tabindex="-1">
-          <span>Sign in</span><span aria-hidden="true">→</span>
-        </a>
-      </div>
       </div>
       <div class="visual-panel">
-        <div class="visual-top"><span>3D reconstruction</span>
-          <button type="button" id="motionToggle" aria-label="Pause animation" title="Pause animation" aria-pressed="false">
-            <svg class="pause-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg>
-            <svg class="play-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>
-          </button>
-        </div>
-        <canvas id="ivusReconstruction" role="img" aria-label="Animated schematic of IVUS lumen and EEM reconstruction with a moving cross-sectional slice.">IVUS 3D reconstruction preview</canvas>
-        <div class="visual-bottom"><div class="legend"><span><i class="lumen-dot"></i>Lumen</span><span><i class="eem-dot"></i>EEM</span></div><span class="schematic">Schematic preview</span></div>
+        <div class="visual-top"><span><span class="index">01 /</span> IVUS RECONSTRUCTION</span><button type="button" id="motionToggle" aria-label="Pause animation" title="Pause animation" aria-pressed="false"><svg class="pause-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3" height="14" rx="1"/><rect x="14" y="5" width="3" height="14" rx="1"/></svg><svg class="play-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg></button></div>
+        <canvas id="ivusReconstruction" role="img" aria-label="Animated 3D reconstruction from real IVUS AI lumen and EEM contours.">IVUS 3D reconstruction</canvas>
+        <div class="visual-bottom"><div class="legend"><span><i class="lumen-dot"></i>Lumen</span><span><i class="eem-dot"></i>EEM</span></div><span class="model-note" id="modelNote">Real AI contours · axial scale normalized</span></div>
       </div>
+      <div class="hero-bottom"><span>FROM CROSS-SECTION TO CONTEXT</span><span>IVUS / READER STUDY</span></div>
     </section>
     <noscript><p class="no-script">Enable JavaScript to sign in.</p></noscript>
   </main>
