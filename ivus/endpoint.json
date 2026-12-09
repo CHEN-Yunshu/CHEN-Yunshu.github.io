@@ -1,6 +1,6 @@
 {
   "schema": "ivus-public-entry-v1",
-  "status": "offline",
-  "url": null,
-  "updated_at": "2026-12-09T14:20:33Z"
+  "status": "online",
+  "url": "https://tucson-reach-urban-rap.trycloudflare.com",
+  "updated_at": "2026-12-09T14:20:44Z"
 }
