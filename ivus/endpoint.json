@@ -1,6 +1,6 @@
 {
   "schema": "ivus-public-entry-v1",
-  "status": "online",
-  "url": "https://administrative-thomas-with-saying.trycloudflare.com",
-  "updated_at": "2026-12-09T00:23:39Z"
+  "status": "offline",
+  "url": null,
+  "updated_at": "2026-12-09T00:41:13Z"
 }
