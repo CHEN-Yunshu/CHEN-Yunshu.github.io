@@ -1,6 +1,6 @@
 {
   "schema": "ivus-public-entry-v1",
-  "status": "offline",
-  "url": null,
-  "updated_at": "2026-12-09T00:41:13Z"
+  "status": "online",
+  "url": "https://dance-officers-egg-control.trycloudflare.com",
+  "updated_at": "2026-12-09T00:41:15Z"
 }
