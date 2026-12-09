@@ -98,10 +98,10 @@
     ctx.fillStyle = 'rgba(230,237,247,.025)'; ctx.fill();
     ctx.strokeStyle = 'rgba(210,223,239,.18)'; ctx.lineWidth = 0.6; ctx.stroke();
     // Show the actual sampled contours, without generated ultrasound imagery.
-    ringPath(ring, 0); ctx.fillStyle = 'rgba(180,198,220,.065)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(173,193,214,.95)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ringPath(ring, 0); ctx.fillStyle = 'rgba(69,219,180,.08)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(87,227,191,1)'; ctx.lineWidth = 1.6; ctx.stroke();
     ringPath(ring, 1); ctx.fillStyle = 'rgba(7,8,12,.42)'; ctx.fill();
-    ctx.strokeStyle = '#f5f5f5'; ctx.lineWidth = 2.0; ctx.stroke();
+    ctx.strokeStyle = '#ff8bb3'; ctx.lineWidth = 2.0; ctx.stroke();
     ctx.strokeStyle = 'rgba(235,240,250,.6)'; ctx.lineWidth = 1;
     for (let i = 0; i < 4; i++) {
       const a = i * 3, b = ((i + 1) % 4) * 3, d = ((i + 3) % 4) * 3;
@@ -129,17 +129,17 @@
       ctx.lineTo(projected[face.c], projected[face.c + 1]);
       ctx.lineTo(projected[face.d], projected[face.d + 1]); ctx.closePath();
       const highlight = Math.max(0, Math.min(1, (face.depth + 3) / 6));
-      ctx.fillStyle = face.layer ? 'rgba(230,234,244,' + (0.022 + highlight * 0.045).toFixed(3) + ')' : 'rgba(149,171,194,' + (0.009 + highlight * 0.025).toFixed(3) + ')';
+      ctx.fillStyle = face.layer ? 'rgba(255,120,165,' + (0.022 + highlight * 0.045).toFixed(3) + ')' : 'rgba(70,220,183,' + (0.009 + highlight * 0.025).toFixed(3) + ')';
       ctx.fill();
     }
     for (let layer = 0; layer < 2; layer++) {
       for (let ring = 0; ring < ringCount; ring++) {
         ringPath(ring, layer);
         const end = ring === 0 || ring === ringCount - 1;
-        ctx.strokeStyle = layer ? (end ? 'rgba(255,255,255,.9)' : 'rgba(236,239,247,.24)') : (end ? 'rgba(177,193,212,.7)' : 'rgba(143,164,189,.18)');
+        ctx.strokeStyle = layer ? (end ? 'rgba(255,155,190,.95)' : 'rgba(255,127,169,.30)') : (end ? 'rgba(100,245,207,.90)' : 'rgba(69,219,180,.24)');
         ctx.lineWidth = end ? 1.4 : 0.65; ctx.stroke();
       }
-      ctx.strokeStyle = layer ? 'rgba(236,239,247,.095)' : 'rgba(143,164,189,.085)';
+      ctx.strokeStyle = layer ? 'rgba(255,127,169,.13)' : 'rgba(69,219,180,.12)';
       ctx.lineWidth = 0.6;
       for (let side = 0; side < sideCount; side += 8) {
         ctx.beginPath();
