@@ -1,6 +1,6 @@
 {
   "schema": "ivus-public-entry-v1",
-  "status": "offline",
-  "url": null,
-  "updated_at": "2026-12-10T00:17:15Z"
+  "status": "online",
+  "url": "https://covers-show-enabled-knowledgestorm.trycloudflare.com",
+  "updated_at": "2026-12-10T00:17:25Z"
 }
